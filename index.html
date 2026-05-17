@@ -3,357 +3,258 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HTML Quiz Maker</title>
+  <title>Padhai Hub - Online Learning</title>
+
   <style>
-    *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
-    body{
-      min-height:100vh;
-      background:linear-gradient(135deg,#fff7ed,#ffedd5,#fef3c7);
-      color:#3b2600;
-      padding-bottom:50px;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
     }
-    header{
-      background:linear-gradient(90deg,#d35400,#ff9800);
-      color:white;
-      padding:18px 14px;
-      text-align:center;
-      box-shadow:0 8px 24px rgba(0,0,0,.16);
+
+    body {
+      background-color: #f4f8fb;
+      color: #222;
     }
-    header h1{font-size:30px;margin-bottom:6px}
-    header p{font-weight:700;opacity:.95}
-    .container{max-width:1050px;margin:28px auto;padding:0 16px}
-    .card{
-      background:white;
-      border-radius:28px;
-      padding:24px;
-      box-shadow:0 12px 35px rgba(120,70,0,.16);
-      border:1px solid #fed7aa;
-      margin-bottom:22px;
+
+    header {
+      background-color: #1e88e5;
+      color: white;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .card h2{color:#a84300;font-size:26px;margin-bottom:12px}
-    .hint{
-      background:#fff7ed;
-      border:1px dashed #f97316;
-      color:#7c2d12;
-      border-radius:18px;
-      padding:14px;
-      line-height:1.6;
-      font-weight:700;
-      margin-bottom:14px;
+
+    header h1 {
+      font-size: 28px;
     }
-    textarea{
-      width:100%;
-      min-height:260px;
-      border:2px solid #fdba74;
-      border-radius:18px;
-      padding:16px;
-      outline:none;
-      font-size:15px;
-      line-height:1.5;
-      background:#fffaf0;
-      color:#3b2600;
-      resize:vertical;
-      font-family:Consolas,monospace;
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: bold;
     }
-    textarea:focus{border-color:#d35400;box-shadow:0 0 0 4px rgba(211,84,0,.12)}
-    .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
-    button{
-      border:none;
-      border-radius:999px;
-      padding:13px 22px;
-      font-size:16px;
-      font-weight:900;
-      cursor:pointer;
-      transition:.25s;
+
+    nav a:hover {
+      text-decoration: underline;
     }
-    .primary{background:#d35400;color:white;box-shadow:0 8px 20px rgba(211,84,0,.25)}
-    .primary:hover{background:#a84300;transform:translateY(-2px)}
-    .secondary{background:#fff3cd;color:#a84300;border:2px solid #d35400}
-    .secondary:hover{background:#d35400;color:white}
-    .danger{background:white;color:#c62828;border:2px solid #c62828}
-    .danger:hover{background:#c62828;color:white}
-    .quiz-top{
-      display:flex;
-      justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
-      align-items:center;
-      margin-bottom:16px;
+
+    .hero {
+      padding: 80px 60px;
+      text-align: center;
+      background: linear-gradient(to right, #42a5f5, #7e57c2);
+      color: white;
     }
-    .badge{
-      background:#fff3cd;
-      color:#8a3b00;
-      padding:10px 14px;
-      border-radius:999px;
-      font-weight:900;
-      border:1px solid #f0b35a;
+
+    .hero h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
     }
-    .question{
-      background:linear-gradient(135deg,#fff3cd,#ffe0b2);
-      border:2px solid #f0b35a;
-      border-radius:22px;
-      padding:20px;
-      font-size:22px;
-      font-weight:900;
-      color:#5c3900;
-      line-height:1.5;
-      margin-bottom:16px;
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
     }
-    .options{display:grid;gap:12px}
-    .option{
-      width:100%;
-      text-align:left;
-      background:#fffaf0;
-      color:#4a2f00;
-      border:2px solid #e7b86c;
-      border-radius:18px;
-      padding:15px 18px;
-      font-weight:900;
+
+    .hero button {
+      padding: 14px 30px;
+      border: none;
+      background-color: #ffca28;
+      color: #222;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
     }
-    .option:hover{background:#fff3cd;transform:translateY(-2px)}
-    .option.correct{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20}
-    .option.wrong{background:#ffebee;border-color:#c62828;color:#b71c1c}
-    .result{
-      min-height:28px;
-      margin-top:15px;
-      font-size:18px;
-      font-weight:900;
-      color:#5c3900;
-      text-align:center;
+
+    .hero button:hover {
+      background-color: #ffc107;
     }
-    .hidden{display:none}
-    .credit{
-      position:fixed;
-      left:0;right:0;bottom:0;
-      background:linear-gradient(90deg,#d35400,#ff9800,#d35400);
-      color:white;
-      text-align:center;
-      padding:11px;
-      font-weight:900;
-      box-shadow:0 -6px 20px rgba(0,0,0,.18);
+
+    .section {
+      padding: 50px 60px;
+      text-align: center;
     }
-    code{background:#fff3cd;padding:2px 6px;border-radius:8px}
-    @media(max-width:700px){
-      header h1{font-size:24px}
-      .card{padding:18px;border-radius:22px}
-      .question{font-size:19px}
-      button{width:100%}
+
+    .section h2 {
+      margin-bottom: 30px;
+      color: #1e88e5;
+      font-size: 32px;
+    }
+
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h3 {
+      color: #7e57c2;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .about {
+      background-color: white;
+      line-height: 1.8;
+      font-size: 18px;
+    }
+
+    .contact {
+      background-color: #e3f2fd;
+    }
+
+    .contact input,
+    .contact textarea {
+      width: 100%;
+      max-width: 500px;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .contact button {
+      padding: 12px 25px;
+      background-color: #1e88e5;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .contact button:hover {
+      background-color: #1565c0;
+    }
+
+    footer {
+      background-color: #0d47a1;
+      color: white;
+      text-align: center;
+      padding: 18px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      nav {
+        margin-top: 15px;
+      }
+
+      nav a {
+        margin: 0 8px;
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 60px 20px;
+      }
+
+      .hero h2 {
+        font-size: 32px;
+      }
+
+      .section {
+        padding: 40px 20px;
+      }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>🧠 HTML Quiz Maker</h1>
-  <p>HTML file में questions लिखो और तुरंत quiz चलाओ</p>
-</header>
+  <header>
+    <h1>Padhai Hub</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<div class="container">
+  <section class="hero" id="home">
+    <h2>Online Padhai Ab Aur Aasaan</h2>
+    <p>Class 6 se 12 tak ke students ke liye best notes, videos aur practice tests.</p>
+    <button>Start Learning</button>
+  </section>
 
-  <div class="card">
-    <h2>1) Quiz HTML Data लिखें</h2>
-    <div class="hint">
-      नीचे वाले format में questions बनाएं। हर question के लिए
-      <code>&lt;div class="q"&gt;</code>, options के लिए <code>&lt;li&gt;</code>,
-      और सही answer के लिए <code>data-answer</code> लगाएं।
+  <section class="section" id="courses">
+    <h2>Hamare Courses</h2>
+
+    <div class="courses">
+      <div class="card">
+        <h3>Mathematics</h3>
+        <p>Formula, examples aur practice questions ke saath Maths ko easy banayein.</p>
+      </div>
+
+      <div class="card">
+        <h3>Science</h3>
+        <p>Physics, Chemistry aur Biology ke important concepts simple language me.</p>
+      </div>
+
+      <div class="card">
+        <h3>English</h3>
+        <p>Grammar, writing skills aur literature ki complete preparation.</p>
+      </div>
+
+      <div class="card">
+        <h3>Computer</h3>
+        <p>HTML, CSS, basic coding aur computer fundamentals seekhein.</p>
+      </div>
     </div>
+  </section>
 
-    <textarea id="quizHTML"><div class="q" data-answer="0">
-  <h3>भारत की राजधानी क्या है?</h3>
-  <ul>
-    <li>नई दिल्ली</li>
-    <li>मुंबई</li>
-    <li>कोलकाता</li>
-    <li>जयपुर</li>
-  </ul>
-</div>
+  <section class="section about" id="about">
+    <h2>About Us</h2>
+    <p>
+      Padhai Hub ek online learning platform hai jahan students ko easy notes,
+      video lectures, quizzes aur exam preparation material milta hai.
+      Hamara goal hai ki har student ko quality education ghar baithe mil sake.
+    </p>
+  </section>
 
-<div class="q" data-answer="2">
-  <h3>108 जप पूरे होने पर क्या complete होती है?</h3>
-  <ul>
-    <li>एक आरती</li>
-    <li>एक भजन</li>
-    <li>एक माला</li>
-    <li>एक पाठ</li>
-  </ul>
-</div>
+  <section class="section contact" id="contact">
+    <h2>Contact Us</h2>
 
-<div class="q" data-answer="1">
-  <h3>HTML का full form क्या है?</h3>
-  <ul>
-    <li>High Text Machine Language</li>
-    <li>Hyper Text Markup Language</li>
-    <li>Home Tool Markup Language</li>
-    <li>Hyperlinks Text Making Language</li>
-  </ul>
-</div></textarea>
+    <form>
+      <input type="text" placeholder="Apna Naam Likhein" required />
+      <br />
+      <input type="email" placeholder="Apna Email Likhein" required />
+      <br />
+      <textarea rows="5" placeholder="Apna Message Likhein"></textarea>
+      <br />
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
 
-    <div class="buttons">
-      <button class="primary" onclick="makeQuiz()">Quiz बनाएं</button>
-      <button class="secondary" onclick="downloadHTML()">HTML File Download</button>
-      <button class="danger" onclick="resetQuizData()">Reset Example</button>
-    </div>
-  </div>
-
-  <div class="card hidden" id="quizCard">
-    <div class="quiz-top">
-      <h2>2) Quiz खेलें</h2>
-      <div class="badge" id="scoreBadge">Score: 0 / 0</div>
-      <div class="badge" id="questionBadge">Question: 1 / 1</div>
-    </div>
-
-    <div class="question" id="questionText"></div>
-    <div class="options" id="optionsBox"></div>
-
-    <div class="buttons">
-      <button class="primary" onclick="nextQuestion()">Next Question</button>
-      <button class="secondary" onclick="restartQuiz()">Restart Quiz</button>
-    </div>
-
-    <div class="result" id="resultText"></div>
-  </div>
-
-</div>
-
-<div class="credit">🥰 वेबसाइट श्रीपदा द्वारा बनाई गई है</div>
-
-<script>
-  let questions = [];
-  let currentIndex = 0;
-  let score = 0;
-  let attempts = 0;
-  let answered = false;
-
-  function makeQuiz(){
-    const htmlText = document.getElementById("quizHTML").value.trim();
-
-    if(htmlText === ""){
-      alert("पहले quiz HTML data लिखें");
-      return;
-    }
-
-    const parser = new DOMParser();
-    const doc = parser.parseFromString("<div>" + htmlText + "</div>", "text/html");
-    const qNodes = doc.querySelectorAll(".q");
-
-    questions = [];
-
-    qNodes.forEach((qNode) => {
-      const title = qNode.querySelector("h3")?.textContent.trim();
-      const lis = qNode.querySelectorAll("li");
-      const answer = Number(qNode.getAttribute("data-answer"));
-
-      if(title && lis.length >= 2 && !Number.isNaN(answer)){
-        const options = Array.from(lis).map(li => li.textContent.trim());
-        if(answer >= 0 && answer < options.length){
-          questions.push({ question:title, options:options, answer:answer });
-        }
-      }
-    });
-
-    if(questions.length === 0){
-      alert("कोई valid question नहीं मिला। Format check करें।");
-      return;
-    }
-
-    localStorage.setItem("quizHTMLData", htmlText);
-    currentIndex = 0;
-    score = 0;
-    attempts = 0;
-    document.getElementById("quizCard").classList.remove("hidden");
-    loadQuestion();
-    document.getElementById("quizCard").scrollIntoView({behavior:"smooth"});
-  }
-
-  function loadQuestion(){
-    answered = false;
-    const q = questions[currentIndex];
-
-    document.getElementById("questionText").innerText = (currentIndex + 1) + ". " + q.question;
-
-    let html = "";
-    q.options.forEach((opt, i) => {
-      html += `<button class="option" onclick="checkAnswer(${i})">${escapeHTML(opt)}</button>`;
-    });
-
-    document.getElementById("optionsBox").innerHTML = html;
-    document.getElementById("resultText").innerText = "";
-    updateBadges();
-  }
-
-  function checkAnswer(selected){
-    if(answered) return;
-    answered = true;
-
-    const q = questions[currentIndex];
-    const buttons = document.querySelectorAll(".option");
-
-    buttons.forEach((btn, i) => {
-      if(i === q.answer) btn.classList.add("correct");
-      if(i === selected && selected !== q.answer) btn.classList.add("wrong");
-    });
-
-    attempts++;
-
-    if(selected === q.answer){
-      score++;
-      document.getElementById("resultText").innerText = "✅ सही जवाब!";
-    } else {
-      document.getElementById("resultText").innerText = "❌ गलत जवाब। सही जवाब: " + q.options[q.answer];
-    }
-
-    updateBadges();
-  }
-
-  function nextQuestion(){
-    if(questions.length === 0) return;
-    currentIndex = (currentIndex + 1) % questions.length;
-    loadQuestion();
-  }
-
-  function restartQuiz(){
-    currentIndex = 0;
-    score = 0;
-    attempts = 0;
-    loadQuestion();
-  }
-
-  function updateBadges(){
-    document.getElementById("scoreBadge").innerText = "Score: " + score + " / " + attempts;
-    document.getElementById("questionBadge").innerText = "Question: " + (currentIndex + 1) + " / " + questions.length;
-  }
-
-  function resetQuizData(){
-    localStorage.removeItem("quizHTMLData");
-    location.reload();
-  }
-
-  function downloadHTML(){
-    const content = document.getElementById("quizHTML").value;
-    const blob = new Blob([content], {type:"text/html;charset=utf-8"});
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "quiz-data.html";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }
-
-  function escapeHTML(text){
-    return String(text)
-      .replaceAll("&","&amp;")
-      .replaceAll("<","&lt;")
-      .replaceAll(">","&gt;")
-      .replaceAll('"',"&quot;")
-      .replaceAll("'","&#039;");
-  }
-
-  window.addEventListener("load", () => {
-    const saved = localStorage.getItem("quizHTMLData");
-    if(saved){
-      document.getElementById("quizHTML").value = saved;
-    }
-  });
-</script>
+  <footer>
+    <p>&copy; 2026 Padhai Hub. All Rights Reserved.</p>
+  </footer>
 
 </body>
 </html>
